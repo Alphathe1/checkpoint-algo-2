@@ -2,6 +2,7 @@ PROCEDURE dot_product(v1, v2 : array of real; n : integer; VAR ps : real)
 VAR
     i : integer
 BEGIN
+    // Compute the dot product of two vectors.
     ps = 0
     FOR i FROM 1 TO n STEP 1 DO
         ps = ps + v1[i] * v2[i]
@@ -18,20 +19,24 @@ BEGIN
     WRITE("Enter number of pairs")
     READ(nbPairs)
 
+    // Process each vector pair and test whether it is orthogonal.
     FOR k FROM 1 TO nbPairs STEP 1 DO
         WRITE("Enter vector dimension")
         READ(dim)
 
+        // Read the first vector.
         FOR i FROM 1 TO dim STEP 1 DO
             WRITE("Enter v1 element")
             READ(v1[i])
         END_FOR
 
+        // Read the second vector.
         FOR i FROM 1 TO dim STEP 1 DO
             WRITE("Enter v2 element")
             READ(v2[i])
         END_FOR
 
+        // Orthogonal vectors have a dot product of zero.
         dot_product(v1, v2, dim, ps)
 
         IF ps = 0 THEN

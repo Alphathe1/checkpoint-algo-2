@@ -9,6 +9,7 @@ VAR
 BEGIN
     sum = 0
 
+    // Add values from the first array that do not appear in the second array.
     FOR i FROM 1 TO n STEP 1 DO
         found = false
         FOR j FROM 1 TO m STEP 1 DO
@@ -21,6 +22,7 @@ BEGIN
         END_IF
     END_FOR
 
+    // Add values from the second array that do not appear in the first array.
     FOR j FROM 1 TO m STEP 1 DO
         found = false
         FOR i FROM 1 TO n STEP 1 DO
