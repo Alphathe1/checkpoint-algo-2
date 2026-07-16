@@ -1,0 +1,37 @@
+ALGORITHM SumDistinctElements
+VAR
+    Set1, Set2 : array of integer
+    n, m       : integer
+    i, j       : integer
+    found      : boolean
+    sum        : integer
+
+BEGIN
+    sum = 0
+
+    FOR i FROM 1 TO n STEP 1 DO
+        found = false
+        FOR j FROM 1 TO m STEP 1 DO
+            IF Set1[i] = Set2[j] THEN
+                found = true
+            END_IF
+        END_FOR
+        IF found = false THEN
+            sum = sum + Set1[i]
+        END_IF
+    END_FOR
+
+    FOR j FROM 1 TO m STEP 1 DO
+        found = false
+        FOR i FROM 1 TO n STEP 1 DO
+            IF Set2[j] = Set1[i] THEN
+                found = true
+            END_IF
+        END_FOR
+        IF found = false THEN
+            sum = sum + Set2[j]
+        END_IF
+    END_FOR
+
+    WRITE(sum)
+END
